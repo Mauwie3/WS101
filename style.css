@@ -89,13 +89,9 @@
   }
   .intro b{ color:var(--ink); font-weight:400; }
   
-  .links{
-    display:flex;
-    flex-direction:column;
-    align-items:flex-start;
-    gap:.6rem;
-    margin:1.5rem 0 0;
-  }
+  .links{ margin:1.5rem 0 0; }
+  .links p{ margin:0 0 .6rem; }
+  .links p:last-child{ margin-bottom:0; }
   .links a{
     color:var(--pine);
     font-weight:400;
