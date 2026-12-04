@@ -9,7 +9,7 @@
   
     --display: "Bricolage Grotesque", "Helvetica Neue", sans-serif;
     --body:    "Newsreader", Georgia, serif;
-    --mono:    "ba", ui-monospace, monospace;
+    --mono:    "JetBrains Mono", ui-monospace, Consolas, monospace;
   }
   
   *,*::before,*::after{ box-sizing:border-box; }
@@ -33,7 +33,7 @@
     gap:1rem;
     padding:1.75rem 0;
     font-family:var(--mono);
-    font-size:.7rem;
+    font-size:.8rem;
     letter-spacing:.14em;
     text-transform:uppercase;
     color:var(--ink-soft);
@@ -58,7 +58,7 @@
   
   .eyebrow{
     font-family:var(--mono);
-    font-size:.72rem;
+    font-size:.82rem;
     letter-spacing:.2em;
     text-transform:uppercase;
     color:var(--pine);
@@ -83,7 +83,7 @@
   .intro{
     margin:2rem 0 0;
     max-width:34ch;
-    font-size:clamp(1.05rem, 1.6vw, 1.22rem);
+    font-size:clamp(1.15rem, 1.8vw, 1.32rem);
     font-weight:300;
     color:var(--ink-soft);
   }
@@ -136,7 +136,7 @@
   }
   .panel-head{
     font-family:var(--mono);
-    font-size:.65rem;
+    font-size:.78rem;
     letter-spacing:.18em;
     text-transform:uppercase;
     color:var(--ink-soft);
@@ -151,7 +151,7 @@
     padding:.7rem 0;
     border-bottom:1px dotted var(--line);
     font-family:var(--mono);
-    font-size:.82rem;
+    font-size:.92rem;
   }
   .row:last-child{ border-bottom:0; padding-bottom:.2rem; }
   .row dt{ color:var(--ink-soft); letter-spacing:.04em; }
@@ -163,7 +163,7 @@
   
   .section-label{
     font-family:var(--mono);
-    font-size:.7rem;
+    font-size:.84rem;
     letter-spacing:.2em;
     text-transform:uppercase;
     color:var(--ink-soft);
@@ -181,14 +181,14 @@
   .card h3{
     font-family:var(--display);
     font-weight:600;
-    font-size:1.12rem;
+    font-size:1.3rem;
     letter-spacing:-.01em;
     margin:0 0 .5rem;
   }
   .card p{
     margin:0;
-    font-size:.95rem;
-    font-weight:300;
+    font-size:1.06rem;
+    font-weight:400;
     line-height:1.6;
     color:var(--ink-soft);
   }
@@ -196,15 +196,19 @@
 
   /* ---------- project cards ---------- */
   .cards.cards-3{ grid-template-columns:repeat(3, 1fr); }
+  /* 5 cards: 3 on the first row, 2 wider ones on the second */
+  .cards.cards-5{ grid-template-columns:repeat(6, 1fr); }
+  .cards.cards-5 .card{ grid-column:span 2; }
+  .cards.cards-5 .card:nth-child(n+4){ grid-column:span 3; }
   .card .card-meta{
     font-family:var(--mono);
-    font-size:.62rem;
-    letter-spacing:.14em;
+    font-size:.8rem;
+    letter-spacing:.1em;
     text-transform:uppercase;
     color:var(--pine);
     margin:0 0 .7rem;
   }
-  .card .card-link{ margin:.9rem 0 0; font-size:.92rem; }
+  .card .card-link{ margin:.9rem 0 0; font-size:1.06rem; }
   .card-link a{
     color:var(--pine);
     font-weight:400;
@@ -217,9 +221,9 @@
   .section-note{
     margin:1.75rem 0 0;
     font-family:var(--mono);
-    font-size:.78rem;
+    font-size:.92rem;
     color:var(--ink-soft);
-    max-width:60ch;
+    max-width:62ch;
     line-height:1.75;
   }
   
@@ -248,9 +252,9 @@
   .quote-note{
     margin:1.25rem 0 0;
     font-family:var(--mono);
-    font-size:.78rem;
+    font-size:.92rem;
     color:var(--ink-soft);
-    max-width:46ch;
+    max-width:50ch;
     line-height:1.75;
   }
   
@@ -262,7 +266,7 @@
     gap:1rem;
     flex-wrap:wrap;
     font-family:var(--mono);
-    font-size:.7rem;
+    font-size:.8rem;
     letter-spacing:.12em;
     text-transform:uppercase;
     color:var(--ink-soft);
@@ -292,11 +296,14 @@
     .cards{ grid-template-columns:repeat(2, 1fr); }
     .cards.cards-3{ grid-template-columns:repeat(2, 1fr); }
     .cards.cards-3 .card:last-child{ grid-column:1 / -1; }
+    .cards.cards-5{ grid-template-columns:repeat(2, 1fr); }
+    .cards.cards-5 .card, .cards.cards-5 .card:nth-child(n+4){ grid-column:auto; }
+    .cards.cards-5 .card:last-child{ grid-column:1 / -1; }
   }
   @media (max-width: 560px){
     body{ font-size:17px; }
     .side{ flex-direction:column; }
     .side .photo{ flex:none; }
-    .cards, .cards.cards-3{ grid-template-columns:1fr; }
-    .topbar{ font-size:.62rem; }
+    .cards, .cards.cards-3, .cards.cards-5{ grid-template-columns:1fr; }
+    .topbar{ font-size:.72rem; }
   }
